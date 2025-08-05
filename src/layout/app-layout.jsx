@@ -10,9 +10,12 @@ const AppLayout = () => {
         <Header/>
         <Outlet/>
       </main>
-      <div className='pad-10 text-center bg-gray-800 mt-10 text-color-white '>
+      {/* <div className='pad-10 text-center bg-gray-800 mt-10 text-color-white '>
         Made with ❤️ by Zeo Creative Solutions
-      </div>
+      </div> */}
+      <footer className="w-full bg-gray-800 text-white text-center py-4">
+        Made with ❤️ by Zeo Creative Solutions
+      </footer>
     </div>
   )
 }

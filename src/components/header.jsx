@@ -16,7 +16,7 @@ const Header = () => {
     const navigate =useNavigate();
     const user =false;
   return (
-    <nav className="py-4 container mx-auto flex justify-between items-center">
+    <nav className="py-4 container mx-auto flex justify-between items-center sticky top-0 z-50 py-4 container mx-auto flex justify-between items-center">
         <div className="flex items-center gap-4">
         <Link to="/">
         <img src="/zeo-transparent.png"  className="h-16 margin-10" alt="zeo logo" /></Link>

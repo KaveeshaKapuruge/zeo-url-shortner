@@ -11,8 +11,15 @@ import { Input } from "./ui/input"
 import { Button } from "./ui/button"
 import { BeatLoader } from "react-spinners"
 import Error from "./error"
-import { useState } from "react"
+import { use, useEffect, useState } from "react"
 import * as Yup from 'yup'
+import { login } from "@/db/apiAuth"
+import useFetch from "@/hooks/use-fetch";
+import { Navigate } from "react-router-dom"
+import { UrlState } from "@/context"
+
+
+
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -28,6 +35,16 @@ const Login = () => {
     }));
     };
 
+    const {data,error,loading,fn:fnLogin} = useFetch (login,formData)
+    const {fetchUser}=UrlState();
+
+    useEffect (()=>{
+        console.log(data)
+        if (error === null && data){
+           navigate(`/dashboard?${longLink ? `createNew=${longLink}` : ""}`); 
+         }
+    },[data,error])
+    
     const handleLogin =async()=>{
         setErrors([])
         try{
@@ -39,7 +56,8 @@ const Login = () => {
                     .min(6,"Password must be atleast 6 characters")
                     .required("Password is required"),
             })
-            await schema.validate(formData,{abortEarly:false})    
+            await schema.validate(formData,{abortEarly:false}) 
+            await fnLogin()
             //api call
         }catch(e){
             const newError ={};
@@ -60,7 +78,7 @@ const Login = () => {
     <CardTitle>Login </CardTitle>
     <CardDescription>to your account if you already have one</CardDescription>
     <CardAction>Card Action</CardAction>
-    <Error message={"some error"}/>
+    {error && <Error message={error.message}/>}
   </CardHeader>
   <CardContent className="space-y-2">
     <div className="space-y-1">
@@ -74,7 +92,7 @@ const Login = () => {
   </CardContent>
   <CardFooter>
     <Button onClick={handleLogin}>
-        {true ?<BeatLoader/>:"Login"}
+        {loading ?<BeatLoader/>:"Login"}
     </Button>
   </CardFooter>
     </Card>
